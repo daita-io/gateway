@@ -39,15 +39,28 @@ describe('Drift Routes Structure', () => {
       expect(files.some((f) => f.includes('place') && f.endsWith('.ts'))).toBe(true);
       expect(files.some((f) => f.includes('cancel') && f.endsWith('.ts'))).toBe(true);
       expect(files).toContain('index.ts'.toLowerCase());
+
+      // Spot folder
+      const spotRoutesPath = path.join(connectorPath, 'spot-routes');
+      expect(fs.existsSync(spotRoutesPath)).toBe(true);
+      const spotFiles = fs.readdirSync(spotRoutesPath).map((f) => f.toLowerCase());
+      expect(spotFiles.some((f) => f.includes('place') && f.endsWith('.ts'))).toBe(true);
+      expect(spotFiles.some((f) => f.includes('cancel') && f.endsWith('.ts'))).toBe(true);
+      expect(spotFiles).toContain('index.ts'.toLowerCase());
     });
   });
 
   describe('Route Registration', () => {
-    it('should register Drift perp routes at /connectors/drift/perp', async () => {
+    it('should register Drift perp routes at /connectors/drift/perp and spot routes at /connectors/drift/spot', async () => {
       const routes = fastify.printRoutes();
 
       // Check that Drift perp routes are registered
       expect(routes).toContain('drift/perp/');
+      expect(routes).toContain('place-order');
+      expect(routes).toContain('cancel-order');
+
+      // Check that Drift spot routes are registered
+      expect(routes).toContain('drift/spot/');
       expect(routes).toContain('place-order');
       expect(routes).toContain('cancel-order');
     });

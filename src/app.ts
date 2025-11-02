@@ -223,6 +223,7 @@ const configureGatewayServer = () => {
 
     // Drift routes
     app.register(driftRoutes.perp, { prefix: '/connectors/drift/perp' });
+    app.register(driftRoutes.spot, { prefix: '/connectors/drift/spot' });
 
     // Jupiter routes
     app.register(jupiterRoutes.router, {
