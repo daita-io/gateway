@@ -4,6 +4,7 @@ import { FastifyPluginAsync } from 'fastify';
 import { PancakeswapConfig } from '#src/connectors/pancakeswap/pancakeswap.config';
 
 import { ZeroXConfig } from '../../connectors/0x/0x.config';
+import { DriftConfig } from '../../connectors/drift/drift.config';
 import { JupiterConfig } from '../../connectors/jupiter/jupiter.config';
 import { MeteoraConfig } from '../../connectors/meteora/meteora.config';
 import { RaydiumConfig } from '../../connectors/raydium/raydium.config';
@@ -27,6 +28,12 @@ type ConnectorsResponse = Static<typeof ConnectorsResponseSchema>;
 
 // Export the connectors configuration for reuse in other parts of the codebase
 export const connectorsConfig = [
+  {
+    name: 'drift',
+    trading_types: [...DriftConfig.tradingTypes],
+    chain: DriftConfig.chain,
+    networks: [...DriftConfig.networks],
+  },
   {
     name: 'jupiter',
     trading_types: [...JupiterConfig.tradingTypes],

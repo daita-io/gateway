@@ -17,6 +17,7 @@ import { ethereumRoutes } from './chains/ethereum/ethereum.routes';
 import { solanaRoutes } from './chains/solana/solana.routes';
 import { configRoutes } from './config/config.routes';
 import { register0xRoutes } from './connectors/0x/0x.routes';
+import { driftRoutes } from './connectors/drift/drift.routes';
 import { jupiterRoutes } from './connectors/jupiter/jupiter.routes';
 import { meteoraRoutes } from './connectors/meteora/meteora.routes';
 import { pancakeswapRoutes } from './connectors/pancakeswap/pancakeswap.routes';
@@ -89,6 +90,7 @@ const swaggerOptions = {
         name: '/connector/uniswap',
         description: 'Uniswap connector endpoints',
       },
+      { name: '/connector/drift', description: 'Drift connector endpoints' },
       { name: '/connector/0x', description: '0x connector endpoints' },
     ],
     components: {
@@ -218,6 +220,9 @@ const configureGatewayServer = () => {
     app.register(ethereumRoutes, { prefix: '/chains/ethereum' });
 
     // Register DEX connector routes - organized by connector
+
+    // Drift routes
+    app.register(driftRoutes.perp, { prefix: '/connectors/drift/perp' });
 
     // Jupiter routes
     app.register(jupiterRoutes.router, {
